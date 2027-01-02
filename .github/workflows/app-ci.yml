@@ -49,9 +49,6 @@ jobs:
       - name: Typecheck source and tests
         run: pnpm typecheck
 
-      - name: Audit production dependencies
-        run: pnpm audit --prod --audit-level high
-
   tests:
     name: App build and tests
     needs: quality

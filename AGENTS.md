@@ -101,8 +101,11 @@ manual and project-agnostic. Pushes, PRs, and merges must not deploy it.
   consistency requests do not authorize extra automation. This repository
   showcases conventions; minimize notifications and ongoing maintainer work.
 - Keep Dependabot security alerts and automated security updates disabled.
-  Preserve quarterly Dependabot version updates and native audits; do not add
-  replacement alert bots or repeatedly triage unchanged upstream constraints.
+  Preserve quarterly Dependabot version updates. Run dependency advisory scans
+  explicitly with `just audit`. Keep them out of GitHub Actions, including recipes
+  invoked by workflows. Registry advisories can otherwise block unrelated
+  Dependabot minor and patch fixes. Do not add replacement alert bots or
+  repeatedly triage unchanged upstream constraints.
   Do not add GitHub Actions schedules or increase update frequency without
   explicit user permission.
 - Keep auto-merge limited to verified Dependabot minor/patch updates behind required checks. Handle old excluded-tool
@@ -146,7 +149,8 @@ just workflow-check
 just container-build
 ```
 
-`just qa` applies safe Biome fixes, then runs the complete `just check` gate, including workflow scanners, lint, types, coverage, and the production audit. Use `just check` when a non-mutating validation run is required.
+`just qa` applies safe Biome fixes, then runs `just check` for workflow scanners,
+lint, types, and coverage. Use `just check` for non-mutating validation.
 
 Local development uses root `.env` copied from `.env.example`. `just serve`
 selects `demo-test` and paired loopback emulators; `just emulators` starts them.
