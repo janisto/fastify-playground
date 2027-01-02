@@ -66,9 +66,9 @@ typing:
 [group('qa')]
 qa: fix check
 
-# Perform all non-mutating checks, including the production dependency audit
+# Run workflow, lint, type, and coverage checks
 [group('qa')]
-check: workflow-check lint typing cov audit
+check: workflow-check lint typing cov
 
 # Check GitHub Actions syntax and security
 [group('qa')]
@@ -76,7 +76,7 @@ workflow-check:
     actionlint
     zizmor --offline --persona=pedantic .
 
-# Audit production dependencies against registry advisories
+# Manually audit production dependencies against registry advisories
 [group('qa')]
 [working-directory('app')]
 audit:

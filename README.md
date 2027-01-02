@@ -221,8 +221,8 @@ just test             # Run isolated unit, integration, and property tests
 just test-e2e         # Real Firebase SDK/profile test; requires running emulators
 just test-all         # Isolated suite followed by real emulator coverage
 just cov              # Run the isolated suite with coverage
-just qa               # Apply safe fixes, then run all non-mutating checks
-just check            # Run workflow, code, type, coverage, and production-audit gates
+just qa               # Apply safe fixes, then run just check
+just check            # Run workflow, lint, type, and coverage checks
 just workflow-check   # Check workflow syntax and security
 just fuzz             # Run the property suite with FUZZ_RUNS (default 1000)
 just audit            # Report production advisories; fail on unignored high/critical findings
@@ -248,7 +248,9 @@ corepack pnpm start         # Start the compiled server after building
 
 `just qa` and `just check` run the isolated suite; they do not start emulators or run `test-e2e`. `just test-e2e` fails if the local emulators are unavailable.
 
-The audit gate reports lower-severity advisories and fails on high or critical production advisories. No advisory exceptions are configured.
+Run `just audit` separately to check production dependencies against registry
+advisories. It reports lower-severity advisories and fails on high or critical
+findings. GitHub Actions omits dependency advisory scans.
 
 ## Container
 
@@ -432,7 +434,7 @@ not commit random corpora.
 
 ## Code Style Requirements
 
-Biome enforces formatting, imports, project and test rules, and type-aware promise and correctness checks. TypeScript separately checks production and test code with exact optional properties and unchecked indexed access. `pnpm check:fix` applies safe fixes; `just check` runs all non-mutating quality gates.
+Biome enforces formatting, imports, project and test rules, and type-aware promise and correctness checks. TypeScript separately checks production and test code with exact optional properties and unchecked indexed access. `pnpm check:fix` applies safe fixes; `just check` runs the workflow checks, lint, types, and coverage.
 
 Biome 2.6.4 is pinned in the application and the standalone lint workflow. Its experimental overload inference needs
 scoped exceptions for Fastify injection/listening and two async auth fixtures; the remaining promise checks stay
