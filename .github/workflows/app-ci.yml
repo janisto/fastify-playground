@@ -29,12 +29,12 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@v6.1.0
+        uses: pnpm/action-setup@v6.1.1
         with:
           version: 12.16.1
 
       - name: Use pinned Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache-dependency-path: app/pnpm-lock.yaml
           node-version-file: .node-version
@@ -66,12 +66,12 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@v6.1.0
+        uses: pnpm/action-setup@v6.1.1
         with:
           version: 12.16.1
 
       - name: Use pinned Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache-dependency-path: app/pnpm-lock.yaml
           node-version-file: .node-version
@@ -180,7 +180,7 @@ jobs:
           persist-credentials: false
 
       - name: Run zizmor
-        uses: zizmorcore/zizmor-action@v0.8.1
+        uses: zizmorcore/zizmor-action@v0.10.0
         env:
           ZIZMOR_OFFLINE: 'true'
         with:
